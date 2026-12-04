@@ -12,6 +12,7 @@ This educational customer-service application supports a customer question, FAQ 
 4. Select **Start conversation**, then ask `How do I reset my password?`.
 5. The bot returns the approved FAQ answer with a traceable source ID.
 6. Ask `What is astrophysics?`. This should create an escalation ticket because no suitable FAQ exists.
+   You can also ask `Can I speak to an agent?` to request a human, or use the synthetic example `Someone reset my password and I can't get in` to exercise security-concern escalation. These should create tickets instead of FAQ replies.
 7. In the agent section, refresh the tickets, claim the queued ticket, and send a human response.
 8. Refresh the customer's message history to see the agent reply.
 9. Ask a supported FAQ question again and submit helpful/not-helpful feedback.
