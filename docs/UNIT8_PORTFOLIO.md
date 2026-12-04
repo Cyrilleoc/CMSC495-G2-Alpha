@@ -30,7 +30,7 @@ Proposed 12-minute outline:
 6. Unsupported question and escalation (1:05)
 7. Agent queue, claim, reply, feedback (1:10)
 8. AI routing and provider failure (1:05)
-9. CI pipeline, 51 tests, coverage (1:10)
+9. CI pipeline, 71 tests, 96.40% statement coverage (1:10)
 10. FAQ benchmark, limitations (1:00)
 11. Privacy, security and production gaps (1:05)
 12. Stakeholder value, priorities and closing (0:45)
