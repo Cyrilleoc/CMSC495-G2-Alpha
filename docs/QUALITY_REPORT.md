@@ -8,6 +8,7 @@
 - Independent local replay of the Unit 5 source: **51/51 tests passed** and **96% application statement coverage** (267 executable statements, 10 missed before the database cleanup).
 - After correcting SQLite initialization connection disposal, independent local replay: **51/51 tests passed**, **96.28% statement coverage** (269 statements, 10 missed). A 90% minimum quality gate was met.
 - Confirmed Unit 8 GitHub Actions run: **51 passed, 1 non-fatal warning, 96.28% statement coverage** with a 90% gate, plus successful Docker build and ephemeral container API/UI smoke tests. See [the verified workflow run](https://github.com/Cyrilleoc/CMSC495-G2-Alpha/actions/runs/44929268023).
+- **Updated Unit 8 branch (December 4, 2026, after PR #6): 71 tests passed, 1 non-fatal warning, 96.40% statement coverage** (278 measured statements, 10 missed), against the 90% CI minimum. Docker build, API/UI container smoke checks, and scripted API demonstrations passed. The 20 new test cases cover human-support requests, possible account compromise, and normal FAQ responses. [Verified CI run](https://github.com/Cyrilleoc/CMSC495-G2-Alpha/actions/runs/47411130882).
 - The run uploaded `alpha-coverage` (XML and HTML coverage), available from the workflow's Artifacts section.
 - Coverage is **statement coverage**, not branch coverage; 96% does not imply secure or fully tested behavior.
 
