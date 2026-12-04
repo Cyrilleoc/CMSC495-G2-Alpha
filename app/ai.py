@@ -9,7 +9,18 @@ _PHONE = re.compile(
     r"(?<!\w)(?:\+?\d{1,3}[\s.-]?)?(?:\(\d{3}\)|\d{3})"
     r"[\s.-]?\d{3}[\s.-]?\d{4}(?!\w)"
 )
-_HUMAN_REQUESTS = ('human agent', 'real person', 'talk to a person', 'speak to agent')
+# Requests for a person, including common wordings such as "speak to an agent".
+_HUMAN_REQUESTS = re.compile(
+    r"\b(human|real person|live person|representative|"
+    r"(talk|speak|chat) (to|with) (an? |the )?(agent|person|someone))\b"
+)
+# Possible account compromise must reach a person, even if an FAQ looks similar.
+_SECURITY_CONCERNS = re.compile(
+    r"\b(hack(ed|er)?|fraud\w*|unauthori[sz]ed|stolen|locked out|someone else|"
+    r"without (my )?permission|can[’']?t (get|log|sign) ?in)\b"
+)
+# FAQs whose approved answer is "ask for a person" escalate instead of answering.
+_ESCALATION_FAQS = {'FAQ-005'}
 
 
 def redact(text: str) -> str:
@@ -36,22 +47,29 @@ def provider_paraphrase(question: str, approved_answer: str) -> str:
     return text[:1200]
 
 
+def _escalate(reason: str, source_ids=None, confidence: float = 0.0) -> dict:
+    return {'decision': 'escalate', 'reason': reason, 'reply': None,
+            'source_ids': source_ids or [], 'confidence': confidence}
+
+
 def answer(question: str) -> dict:
     """Return an approved FAQ answer, or safely create an escalation decision."""
-    if any(phrase in question.lower() for phrase in _HUMAN_REQUESTS):
-        return {'decision': 'escalate', 'reason': 'user_request', 'reply': None,
-                'source_ids': [], 'confidence': 0.0}
+    text = question.lower()
+    if _SECURITY_CONCERNS.search(text):
+        return _escalate('security_concern')
+    if _HUMAN_REQUESTS.search(text):
+        return _escalate('user_request')
     match = retrieve(question)
     if match is None:
-        return {'decision': 'escalate', 'reason': 'low_confidence', 'reply': None,
-                'source_ids': [], 'confidence': 0.0}
+        return _escalate('low_confidence')
+    if match['id'] in _ESCALATION_FAQS:
+        return _escalate('user_request', [match['id']], match['confidence'])
     reply = match['answer']
     if os.getenv('OPENAI_API_KEY') and os.getenv('AI_PROVIDER', 'local') == 'openai':
         try:
             reply = provider_paraphrase(question, reply)
         except Exception:
             # Do not log customer text, provider prompts, or exception details containing PII.
-            return {'decision': 'escalate', 'reason': 'provider_unavailable', 'reply': None,
-                    'source_ids': [match['id']], 'confidence': match['confidence']}
+            return _escalate('provider_unavailable', [match['id']], match['confidence'])
     return {'decision': 'answer', 'reason': None, 'reply': reply,
             'source_ids': [match['id']], 'confidence': match['confidence']}
