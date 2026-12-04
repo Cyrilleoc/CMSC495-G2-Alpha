@@ -8,7 +8,7 @@
 
 ## Unit 8 final portfolio — start here
 
-The integrated educational application now has repeatable customer-to-agent demonstrations, **51 passing tests**, a 90% CI statement-coverage gate (**96.28% observed in the verified Unit 8 branch CI**), a local-demo Docker image and an ephemeral CI container smoke test. These are **not a public deployment** or proof of production security.
+The integrated educational application now has repeatable customer-to-agent demonstrations, **71 passing tests**, a 90% CI statement-coverage gate (**96.40% observed in the verified December 4 Unit 8 branch CI**), a local-demo Docker image and an ephemeral CI container smoke test. These are **not a public deployment** or proof of production security.
 
 - [Final portfolio plan, evidence matrix and video outline](docs/UNIT8_PORTFOLIO.md)
 - [Quality metrics and coverage limits](docs/QUALITY_REPORT.md)
@@ -38,7 +38,7 @@ python scripts/benchmark_api.py
 
 - Customer opens a conversation and sends a question.
 - A separate `app.ai` module retrieves an approved example FAQ entry using lexical similarity; answers cite a source ID. This is a **retrieval-based prototype**, not a trained generative model.
-- Unrecognized or explicit human-support requests create tickets; agent lists tickets, claims with optimistic-version protection, and replies.
+- Unrecognized requests, explicit human-support requests, and potential account-compromise reports create tickets; agent lists tickets, claims with optimistic-version protection, and replies. Routing relies on lexical rules and still requires broader evaluation.
 - The feedback endpoint records helpful/not-helpful assessments for manual review. The UI includes feedback buttons.
 - Structured input validation, object-owner checks, duplicate message handling, 429 demonstration, and RFC 9457-style errors.
 - Local browser demo at `/`, interactive OpenAPI docs at `/docs`, isolated backend tests, GitHub Actions workflow.
@@ -92,6 +92,7 @@ app/
   static/index.html Local demo customer + agent UI
 .github/workflows/ci.yml  CI build/test workflow (example)
 tests/test_alpha.py       Unit and API integration tests
+  tests/test_escalation_routing.py  20 focused human/security escalation tests
 docs/                    Architecture notes, peer review and technical debt
 ```
 
@@ -132,7 +133,7 @@ This header is an additional privacy safeguard; it does not replace authenticati
 
 `.github/workflows/ci.yml` triggers on pushes and pull requests. It installs Python dependencies, compiles source, runs pytest with a **90% minimum statement-coverage gate**, uploads HTML/XML coverage artifacts, verifies all three end-to-end HTTP scenarios, runs FAQ and API microbenchmarks, screens tracked filenames for obvious secrets, and builds/smoke-tests an ephemeral container on the runner.
 
-**Verified Unit 8 branch:** 51 tests passed; 96.28% statement coverage; container API and HTML smoke tests passed. See the latest [GitHub Actions workflow](https://github.com/Cyrilleoc/CMSC495-G2-Alpha/actions) and [quality report](docs/QUALITY_REPORT.md). This is not automatic deployment to an external host.
+**Verified updated Unit 8 branch (December 4):** 71 tests passed; 96.40% statement coverage; container API and HTML smoke tests passed. See the [verified updated CI run](https://github.com/Cyrilleoc/CMSC495-G2-Alpha/actions/runs/47411130882) and [quality report](docs/QUALITY_REPORT.md). This is not automatic deployment to an external host.
 
 ## 6. Security and technical-debt honesty
 
