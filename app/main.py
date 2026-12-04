@@ -43,7 +43,7 @@ class NewMessage(StrictModel):
 
 
 class Escalation(StrictModel):
-    reason: Literal['user_request', 'low_confidence', 'policy_blocked', 'provider_unavailable'] = 'user_request'
+    reason: Literal['user_request', 'low_confidence', 'policy_blocked', 'provider_unavailable', 'security_concern'] = 'user_request'
     summary: str | None = Field(default=None, max_length=500)
 
 
