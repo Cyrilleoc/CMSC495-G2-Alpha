@@ -42,4 +42,6 @@ The scripts use synthetic scenarios, not production accounts. The benchmark has 
 
 ## Accessibility, privacy and security
 
+**Accessibility testing status:** The team has not documented a formal accessibility audit or verified keyboard-only navigation, screen-reader compatibility, or WCAG conformance. Automated API tests and local browser smoke checks validate functionality, not accessibility. Before release, the interface needs manual keyboard and screen-reader testing, a contrast and focus-state review, and remediation of any findings.
+
 The six FAQs are English-only; paraphrases and accessibility needs may be underserved. Never paste personal/customer data. The prototype does not have production authentication, sensitive-data handling, hosted storage, or monitoring. All local customer records are synthetic.
